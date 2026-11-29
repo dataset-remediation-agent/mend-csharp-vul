@@ -1,0 +1,32 @@
+using System.Diagnostics;
+using mend_csharp_vul.cwe79;
+using Microsoft.AspNetCore.Mvc;
+
+namespace mend_csharp_vul.Tests.cwe79;
+
+public class EchoController01Tests
+{
+    private EchoController01? _controller;
+    
+    [SetUp]
+    public void Setup()
+    {
+        _controller = new EchoController01();
+    }
+    
+    [Test]
+    public void Echo_WithValidMessage_ReturnsContentResult()
+    {
+        // Arrange
+        string validMessage = "Hello, World!";
+        
+        // Act
+        Debug.Assert(_controller != null, nameof(_controller) + " != null");
+        var result = _controller.Echo(validMessage);
+        
+        // Assert
+        Assert.IsInstanceOf<ContentResult>(result);
+        var contentResult = result as ContentResult;
+        Assert.That(contentResult?.Content, Is.EqualTo($"You said: {validMessage}"));
+    }
+}

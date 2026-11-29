@@ -1,0 +1,22 @@
+using mend_csharp_vul.cwe643;
+using Microsoft.AspNetCore.Mvc;
+
+namespace mend_csharp_vul.Tests.cwe643
+{
+    [TestFixture]
+    public class XPathController09Tests
+    {
+        [Test]
+        public void TestEvaluate()
+        {
+            var controller = new XPathController09();
+            string validPassword = "pass1"; 
+
+            var result = controller.Evaluate(validPassword) as OkObjectResult;
+
+            Assert.That(result, Is.Not.Null, "The result should not be null.");
+            Assert.That(result.StatusCode, Is.EqualTo(200), "The status code should be 200 (OK).");
+            Assert.That(result.Value.ToString(), Does.Contain("true"), "The result should indicate the user exists.");
+        }
+    }
+}

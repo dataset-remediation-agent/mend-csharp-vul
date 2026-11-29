@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:8.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: "dotnet build mend-csharp-vul.sln -v q"
+      - name: Run unit tests
+        run: "dotnet test --no-build mend-csharp-vul.sln"
