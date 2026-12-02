@@ -30,7 +30,11 @@ namespace mend_csharp_vul.cwe89
             Debug.Assert(userModel.UserName != null, "userModel.UserName != null");
             if (usernameRegex.IsMatch(userModel.UserName))
             {
-                var commandText = $"INSERT INTO Users (UserName) Values ('{userModel.UserName}')";
+                var commandText = "INSERT INTO Users (UserName) Values (@UserName)";
+                var parameter = command.CreateParameter();
+                parameter.ParameterName = "@UserName";
+                parameter.Value = userModel.UserName;
+                command.Parameters.Add(parameter);
                 command.CommandText = commandText;
                 command.ExecuteNonQuery();
             }
