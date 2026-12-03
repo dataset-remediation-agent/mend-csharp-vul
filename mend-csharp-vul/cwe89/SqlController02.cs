@@ -16,9 +16,14 @@ namespace mend_csharp_vul.cwe89
         [HttpGet]
         public async Task<IActionResult> InsertUser([FromBody] UserModel userModel, CancellationToken cancellationToken)
         {
+            if (_configuration == null)
+            {
+                throw new InvalidOperationException("Configuration is not initialized.");
+            }
+
             await using DbConnection connection = new SqlConnection(_configuration.GetConnectionString("SqlServer"));
             await connection.OpenAsync(cancellationToken);
-            await using DbCommand command = new SqlCommand();
+            await using DbCommand command = connection.CreateCommand();
             ExecuteInsert(userModel, command);
             return NoContent();
         }
