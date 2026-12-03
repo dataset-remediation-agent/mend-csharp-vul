@@ -54,6 +54,12 @@ namespace mend_csharp_vul.cwe89
             {
                 string commandText = BuildInsertQuery(normalizedUsername);
                 command.CommandText = commandText;
+
+                var usernameParameter = command.CreateParameter();
+                usernameParameter.ParameterName = "@UserName";
+                usernameParameter.Value = normalizedUsername;
+                command.Parameters.Add(usernameParameter);
+
                 command.ExecuteNonQuery();
                 return commandText;
             }
@@ -63,7 +69,7 @@ namespace mend_csharp_vul.cwe89
 
         private static string BuildInsertQuery(string normalizedUsername)
         {
-            return $"INSERT INTO {TableName} ({ColumnName}) VALUES ('{normalizedUsername}')";
+            return $"INSERT INTO {TableName} ({ColumnName}) VALUES (@UserName)";
         }
     }
 }
