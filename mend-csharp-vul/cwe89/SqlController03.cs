@@ -30,8 +30,14 @@ namespace mend_csharp_vul.cwe89
             Debug.Assert(userModel.UserName != null, "userModel.UserName != null");
             if (usernameRegex.IsMatch(userModel.UserName))
             {
-                var commandText = $"SELECT * FROM Users WHERE UserName = '{userModel.UserName}' AND UserId = @UserId";
+                var commandText = "SELECT * FROM Users WHERE UserName = @UserName AND UserId = @UserId";
                 command.CommandText = commandText;
+
+                var usernameParameter = command.CreateParameter();
+                usernameParameter.ParameterName = "@UserName";
+                usernameParameter.Value = userModel.UserName;
+                command.Parameters.Add(usernameParameter);
+
                 var idParameter = command.CreateParameter();
                 idParameter.ParameterName = "@UserId";
                 idParameter.Value = userModel.UserId;
