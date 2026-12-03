@@ -49,8 +49,12 @@ namespace mend_csharp_vul.cwe89
 
             if (IsValidUsername(normalizedUsername))
             {
-                string commandText = $"INSERT INTO Users (UserName) VALUES ('{normalizedUsername}')";
+                string commandText = "INSERT INTO Users (UserName) VALUES (@UserName)";
                 command.CommandText = commandText;
+                IDbDataParameter nameParameter = command.CreateParameter();
+                nameParameter.ParameterName = "@UserName";
+                nameParameter.Value = normalizedUsername;
+                command.Parameters.Add(nameParameter);
                 command.ExecuteNonQuery();
                 return commandText;
             }
