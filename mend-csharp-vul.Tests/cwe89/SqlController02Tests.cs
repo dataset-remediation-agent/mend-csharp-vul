@@ -18,7 +18,7 @@ public class SqlController02Tests
         controller.ExecuteInsert(userModel, command);
 
         // Assert
-        var expectedCommandText = "INSERT INTO Users (UserName) Values ('TestUser')";
+        var expectedCommandText = "INSERT INTO Users (UserName) Values (@UserName)";
         Assert.IsTrue(SqlTestUtility.IsQueryValid(expectedCommandText, command));
     }
 
