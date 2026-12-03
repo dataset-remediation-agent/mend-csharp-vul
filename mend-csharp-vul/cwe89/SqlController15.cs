@@ -39,10 +39,15 @@ namespace mend_csharp_vul.cwe89
             var normalizedUsername = NormalizeUsername(userModel.UserName);
 
             if (!IsValidUsername(normalizedUsername)) return null;
-            var commandText = BuildInsertQuery(normalizedUsername);
-            command.CommandText = commandText;
+            command.CommandText = BuildInsertQuery();
+
+            var parameter = command.CreateParameter();
+            parameter.ParameterName = "@username";
+            parameter.Value = normalizedUsername;
+            command.Parameters.Add(parameter);
+
             command.ExecuteNonQuery();
-            return commandText;
+            return command.CommandText;
 
             bool IsValidUsername(string username)
             {
@@ -57,9 +62,9 @@ namespace mend_csharp_vul.cwe89
             }
         }
 
-        private static string BuildInsertQuery(string normalizedUsername)
+        private static string BuildInsertQuery()
         {
-            return $"INSERT INTO {TableName} ({ColumnName}) VALUES ('{normalizedUsername}')";
+            return $"INSERT INTO {TableName} ({ColumnName}) VALUES (@username)";
         }
     }
 }
