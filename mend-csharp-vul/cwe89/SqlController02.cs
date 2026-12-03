@@ -36,12 +36,14 @@ namespace mend_csharp_vul.cwe89
             if (usernameRegex.IsMatch(userModel.UserName))
             {
                 var commandText = "INSERT INTO Users (UserName) Values (@UserName)";
-                if (command is SqlCommand sqlCommand)
-                {
-                    sqlCommand.CommandText = commandText;
-                    sqlCommand.Parameters.AddWithValue("@UserName", userModel.UserName);
-                    sqlCommand.ExecuteNonQuery();
-                }
+                command.CommandText = commandText;
+
+                var parameter = command.CreateParameter();
+                parameter.ParameterName = "@UserName";
+                parameter.Value = userModel.UserName;
+                command.Parameters.Add(parameter);
+
+                command.ExecuteNonQuery();
             }
         }
     }
