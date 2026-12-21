@@ -35,8 +35,12 @@ namespace mend_csharp_vul.cwe89
 
         public string ExecuteInsert(UserModel userModel, IDbCommand command)
         {
-            string commandText = $"INSERT INTO Users (UserName) VALUES ('{NormalizeUsername(userModel.UserName)}')";
+            const string commandText = "INSERT INTO Users (UserName) VALUES (@userName)";
             command.CommandText = commandText;
+            var userNameParameter = command.CreateParameter();
+            userNameParameter.ParameterName = "@userName";
+            userNameParameter.Value = NormalizeUsername(userModel.UserName);
+            command.Parameters.Add(userNameParameter);
             command.ExecuteNonQuery();
             return commandText;
         }
